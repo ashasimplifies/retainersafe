@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RetainerSafe turns social media scope into a walk-away floor, healthy monthly retainer, workload estimate, and safe client capacity check." />
+  <meta name="theme-color" content="#f4f0ea" />
+  <title>RetainerSafe — Price the scope. Protect the margin.</title>
+  <style>:root {
+  --bg: #f4f0ea;
+  --surface: #fffdf9;
+  --surface-2: #f0ece5;
+  --surface-3: #eae4db;
+  --ink: #181713;
+  --muted: #6b665d;
+  --line: #dcd5ca;
+  --accent: #5b3fd6;
+  --accent-dark: #4329b3;
+  --accent-soft: #ece7ff;
+  --good: #176a49;
+  --good-bg: #e5f4eb;
+  --warn: #8c5d00;
+  --warn-bg: #fff2d0;
+  --danger: #a72a20;
+  --danger-bg: #fde9e5;
+  --shadow: 0 18px 55px rgba(37, 31, 24, .075);
+  --shadow-soft: 0 8px 24px rgba(37, 31, 24, .055);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: radial-gradient(circle at 12% -5%, #e8e0ff 0, transparent 28rem), radial-gradient(circle at 95% 12%, #efe8dc 0, transparent 24rem), var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid rgba(91,63,214,.24); outline-offset: 2px; }
+main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; min-height: 100vh; }
+.site-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 26px 0 10px; }
+.brand-lockup { display: flex; gap: 12px; align-items: center; }
+.brand-mark { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--ink); color: white; font-size: 12px; font-weight: 900; letter-spacing: -.02em; box-shadow: var(--shadow-soft); }
+.site-header h1 { font-size: 17px; margin: 2px 0 0; letter-spacing: -.025em; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+.hero-copy { padding: 54px 0 38px; max-width: 880px; }
+.hero-kicker { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.save-note { color: var(--muted); font-size: 11px; font-weight: 650; }
+.hero-copy h2 { margin: 15px 0 16px; max-width: 850px; font-size: clamp(42px, 7vw, 82px); line-height: .92; letter-spacing: -.065em; font-weight: 850; }
+.hero-copy h2 span { color: var(--accent); }
+.hero-copy > p { font-size: clamp(16px, 2vw, 19px); line-height: 1.62; color: var(--muted); max-width: 790px; margin: 0; }
+.trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+.trust-row span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; font-size: 11px; font-weight: 750; background: rgba(255,255,255,.58); }
+.status { display: inline-flex; width: fit-content; align-items: center; border-radius: 999px; padding: 6px 10px; font-size: 10px; font-weight: 850; letter-spacing: .01em; }
+.status-neutral { color: #514b42; background: #ece7df; }
+.status-good { color: var(--good); background: var(--good-bg); }
+.status-warning { color: var(--warn); background: var(--warn-bg); }
+.status-danger { color: var(--danger); background: var(--danger-bg); }
+.compact-context { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; padding: 22px 2px 18px; color: var(--muted); }
+.compact-context span { font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .12em; }
+.compact-context strong { color: var(--ink); font-size: 14px; letter-spacing: -.02em; }
+.progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 18px; }
+.progress button { border: 0; background: transparent; display: flex; gap: 10px; align-items: center; padding: 8px; text-align: left; color: #8a8379; cursor: default; }
+.progress button span { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line); font-size: 11px; font-weight: 850; }
+.progress button strong { font-size: 11px; }
+.progress button.active { color: var(--ink); }
+.progress button.active span { color: white; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.progress button.done { color: var(--good); cursor: pointer; }
+.progress button.done span { background: var(--good-bg); border-color: #b8deca; }
+.panel { background: color-mix(in srgb, var(--surface) 97%, transparent); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+.step-panel { padding: clamp(22px, 4vw, 42px); }
+.section-heading { display: grid; grid-template-columns: 1fr minmax(260px, .75fr); gap: 36px; padding-bottom: 26px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+.section-heading h3, .recommendation h3, .feedback-panel h3, .beta-card h3 { margin: 6px 0 0; font-size: clamp(23px, 3vw, 29px); letter-spacing: -.035em; }
+.section-heading > p, .feedback-panel p, .beta-card p { color: var(--muted); line-height: 1.58; margin: 0; }
+.section-heading.mini { display: block; border: 0; padding: 0; margin: 0 0 20px; }
+.preset-picker { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-bottom: 34px; }
+.preset-card { border: 1px solid var(--line); background: white; border-radius: 16px; padding: 16px; text-align: left; display: flex; flex-direction: column; min-height: 180px; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.preset-card:hover { transform: translateY(-2px); border-color: #bfb4ee; box-shadow: var(--shadow-soft); }
+.preset-card.selected { background: #faf8ff; border-color: #aa9ae9; box-shadow: 0 0 0 2px var(--accent-soft) inset; }
+.preset-kicker { color: var(--accent-dark); text-transform: uppercase; font-size: 9px; letter-spacing: .11em; font-weight: 850; }
+.preset-card strong { font-size: 14px; margin: 8px 0 6px; letter-spacing: -.015em; }
+.preset-card small { color: var(--muted); font-size: 10px; line-height: 1.5; flex: 1; }
+.preset-action { font-size: 10px; font-weight: 850; margin-top: 13px; }
+.subsection-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin: 4px 0 18px; }
+.subsection-head h4 { margin: 5px 0 0; font-size: 18px; letter-spacing: -.025em; }
+.subsection-head > span { color: var(--muted); font-size: 11px; }
+.fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.fields-grid.compact { gap: 16px; }
+.fields-grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field-label, .field > span:first-child { font-size: 12px; font-weight: 780; }
+.field-label em { color: var(--muted); font-style: normal; font-weight: 500; }
+.field small { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.input-shell { display: flex; align-items: center; border: 1px solid var(--line); background: white; border-radius: 12px; overflow: hidden; min-height: 49px; transition: .15s ease; }
+.input-shell:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input-shell input { border: 0; outline: 0; min-width: 0; width: 100%; padding: 13px 12px; background: transparent; font-weight: 780; }
+.affix { padding-left: 12px; color: var(--muted); font-weight: 750; }
+.affix.end { padding-left: 0; padding-right: 12px; }
+.advanced-toggle, .text-button { border: 0; background: transparent; color: var(--accent-dark); font-weight: 850; padding: 0; cursor: pointer; }
+.advanced-toggle { margin-top: 26px; }
+.advanced-box { margin-top: 16px; background: var(--surface-2); border-radius: 16px; padding: 20px; }
+.footer-actions { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-top: 32px; }
+.privacy-inline { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.primary, .ghost { border-radius: 12px; min-height: 47px; padding: 0 18px; font-weight: 820; border: 1px solid transparent; cursor: pointer; transition: .15s ease; }
+.primary { background: var(--ink); color: white; box-shadow: 0 8px 24px rgba(33,31,27,.15); }
+.primary:hover { transform: translateY(-1px); }
+.primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.ghost { background: white; border-color: var(--line); }
+.ghost:hover { border-color: #bcb3a7; }
+.ghost.small { min-height: 36px; padding: 0 12px; font-size: 11px; }
+.task-group-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin: 4px 0 12px; }
+.task-group-head h4 { margin: 4px 0 0; font-size: 16px; }
+.task-group-head > span { color: var(--muted); font-size: 10px; }
+.add-services-block { margin-top: 14px; }
+.add-services-toggle { width: 100%; border: 1px solid var(--line); background: #fbf9f5; border-radius: 15px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; text-align: left; cursor: pointer; }
+.add-services-toggle span { display: flex; flex-direction: column; gap: 2px; }
+.add-services-toggle strong { font-size: 12px; }
+.add-services-toggle small { color: var(--muted); font-size: 9px; }
+.add-services-toggle b { font-size: 22px; font-weight: 500; }
+.available-list { margin-top: 10px; }
+.scope-summary { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--surface-2); border-radius: 16px; margin-bottom: 20px; z-index: 4; }
+.scope-summary div { padding: 15px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--line); }
+.scope-summary div:last-child { border: 0; }
+.scope-summary span { color: var(--muted); font-size: 10px; font-weight: 750; }
+.scope-summary strong { font-size: 16px; letter-spacing: -.02em; }
+.sticky-summary { position: sticky; top: 8px; backdrop-filter: blur(14px); background: rgba(240,236,229,.94); box-shadow: 0 8px 24px rgba(28,25,21,.06); }
+.task-list { display: grid; gap: 10px; }
+.task-card { border: 1px solid var(--line); border-radius: 16px; background: white; padding: 13px; transition: .15s ease; }
+.task-card.selected { border-color: #cfc5ff; background: #fdfcff; box-shadow: 0 0 0 2px #f1edff inset; }
+.task-top { display: grid; grid-template-columns: auto 1fr auto; gap: 13px; align-items: center; }
+.check { width: 35px; height: 35px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 900; cursor: pointer; }
+.check.checked { background: var(--accent); border-color: var(--accent); color: white; }
+.task-copy h4 { margin: 0 0 3px; font-size: 13px; }
+.task-copy p { margin: 0; color: var(--muted); font-size: 10px; }
+.stepper { display: grid; grid-template-columns: 34px 50px 34px; height: 35px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: white; }
+.stepper button, .stepper input { border: 0; background: transparent; text-align: center; font-weight: 820; min-width: 0; }
+.stepper button { cursor: pointer; background: #f4f0e9; }
+.stepper input { width: 50px; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { appearance: none; }
+.task-selected-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--line); margin-top: 9px; padding-top: 8px; font-size: 10px; color: var(--muted); }
+.text-button { font-size: 10px; }
+.task-advanced { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; padding: 14px; background: var(--surface-2); border-radius: 12px; }
+.task-advanced > label:first-child { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 750; }
+.task-advanced select { min-height: 49px; border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; background: white; }
+.protection-card { margin-top: 24px; padding: 22px; background: #f7f4ff; border: 1px solid #d9d1ff; border-radius: 18px; }
+.margin-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.margin-presets button { min-height: 49px; padding: 7px 4px; background: white; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.margin-presets button strong, .margin-presets button span { display: block; }
+.margin-presets button strong { font-size: 12px; }
+.margin-presets button span { font-size: 8px; color: var(--muted); margin-top: 2px; }
+.margin-presets button.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); color: var(--accent-dark); }
+.results-wrap { display: grid; gap: 16px; }
+.decision-banner { display: flex; justify-content: space-between; gap: 20px; align-items: center; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; background: white; }
+.decision-banner > div { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.decision-banner > div strong { font-size: 22px; letter-spacing: -.035em; }
+.decision-banner > div span { color: var(--muted); font-size: 12px; }
+.rec-good { border-color: #b8dfca !important; background: #f4fbf7 !important; }
+.rec-warning { border-color: #ecd59e !important; background: #fffaf0 !important; }
+.rec-danger { border-color: #efc0b8 !important; background: #fff8f6 !important; }
+.result-hero { padding: clamp(22px, 4vw, 42px); }
+.result-topline { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.result-topline h3 { margin: 5px 0 0; font-size: 17px; letter-spacing: -.025em; }
+.mega-number { font-size: clamp(66px, 10vw, 112px); line-height: .94; font-weight: 900; letter-spacing: -.07em; margin-top: 30px; }
+.result-explainer { color: var(--muted); line-height: 1.55; max-width: 760px; font-size: 12px; }
+.price-map { margin: 34px 0 28px; border-top: 1px solid var(--line); padding-top: 24px; }
+.price-map-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 38px; }
+.price-map-head span { font-size: 12px; font-weight: 800; }
+.price-map-head small { color: var(--muted); font-size: 9px; }
+.price-rail { position: relative; height: 6px; border-radius: 999px; background: var(--surface-3); margin: 0 26px 42px; }
+.rail-fill { position: absolute; height: 100%; left: 0; border-radius: inherit; background: #cfc4ff; }
+.price-marker { position: absolute; top: -5px; transform: translateX(-50%); min-width: 74px; text-align: center; }
+.price-marker i { display: block; width: 15px; height: 15px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 1px var(--line); background: #8a8379; margin: 0 auto 8px; }
+.price-marker span, .price-marker strong { display: block; white-space: nowrap; }
+.price-marker span { color: var(--muted); font-size: 8px; text-transform: uppercase; letter-spacing: .08em; font-weight: 850; }
+.price-marker strong { font-size: 11px; margin-top: 2px; }
+.price-marker.healthy i { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.price-marker.current i { background: var(--ink); }
+.price-marker.floor i { background: var(--warn); }
+.price-marker.premium i { background: var(--good); }
+.price-ladder { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.price-ladder > div { padding: 18px; border-right: 1px solid var(--line); min-height: 128px; }
+.price-ladder > div:last-child { border: 0; }
+.price-ladder .featured { background: var(--accent-soft); }
+.price-ladder span, .result-card span, .insight-card span { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; font-weight: 820; }
+.price-ladder strong { display: block; font-size: 24px; letter-spacing: -.035em; margin: 6px 0; }
+.price-ladder small { color: var(--muted); font-size: 9px; line-height: 1.45; }
+.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.result-card { padding: 21px; border: 1px solid var(--line); border-radius: 18px; background: white; min-height: 205px; }
+.result-card > div:first-child { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.result-card > strong { display: block; font-size: 25px; letter-spacing: -.04em; margin: 24px 0 7px; }
+.result-card > p { color: var(--muted); font-size: 10px; line-height: 1.55; }
+.result-card dl { border-top: 1px solid var(--line); margin: 14px 0 0; padding-top: 11px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.result-card dl div { display: flex; flex-direction: column; gap: 2px; }
+.result-card dt { color: var(--muted); font-size: 8px; }
+.result-card dd { margin: 0; font-weight: 820; font-size: 11px; }
+.tone-good { border-color: #b8dfca; background: #fbfffc; }
+.tone-warning { border-color: #ecd59e; background: #fffdf8; }
+.tone-danger { border-color: #efc0b8; background: #fffafa; }
+.insight-card { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fbf9f4; }
+.insight-icon { width: 40px; height: 40px; display: grid; place-items: center; background: var(--ink); color: white; border-radius: 12px; font-weight: 900; }
+.insight-card strong { display: block; font-size: 16px; margin: 4px 0; letter-spacing: -.02em; }
+.insight-card p { color: var(--muted); margin: 0; font-size: 10px; line-height: 1.5; }
+.recommendation { padding: clamp(22px, 4vw, 34px); }
+.recommendation > p:last-of-type { color: var(--muted); line-height: 1.6; max-width: 780px; }
+.decision-actions { display: flex; gap: 10px; margin-top: 18px; }
+.details-panel { box-shadow: none; }
+.details-panel summary { list-style: none; padding: 20px 22px; cursor: pointer; font-size: 12px; font-weight: 820; display: flex; justify-content: space-between; }
+.details-panel summary::-webkit-details-marker { display:none; }
+.details-panel[open] summary { border-bottom: 1px solid var(--line); }
+.calculation-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); margin: 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.calculation-grid div { background: white; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.calculation-grid span { color: var(--muted); font-size: 9px; }
+.calculation-grid strong { font-size: 13px; }
+.breakdown { margin: 20px; }
+.breakdown h4 { font-size: 12px; margin: 0 0 10px; }
+.breakdown-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 10px; }
+.confidence-note { color: var(--muted); font-size: 9px; line-height: 1.5; padding: 0 20px 20px; margin: 0; }
+.feedback-panel { padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 18px 28px; align-items: start; }
+.feedback-actions { display: flex; gap: 7px; }
+.feedback-actions button { min-width: 66px; min-height: 39px; border: 1px solid var(--line); background: white; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+.feedback-actions button.selected { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-soft); }
+.feedback-panel textarea { grid-column: 1 / -1; min-height: 84px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: white; outline: none; }
+.saved-note { grid-column: 1/-1; color: var(--good); font-weight: 750; font-size: 9px; }
+.beta-card { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; padding: clamp(24px, 4vw, 34px); border-radius: 22px; background: var(--ink); color: white; }
+.beta-card .eyebrow, .beta-card p { color: #c7c0b6; }
+.beta-card ul { display: flex; gap: 18px; flex-wrap: wrap; list-style: none; padding: 0; margin: 15px 0 0; }
+.beta-card li { font-size: 9px; color: #ddd6cc; }
+.beta-card li::before { content: '✓ '; color: #b8ffda; font-weight: 900; }
+.beta-card .primary { background: white; color: var(--ink); white-space: nowrap; }
+.intent-set { border: 1px solid #72d7a2; background: #143d2c; color: #c9f4dd; min-height: 47px; padding: 0 18px; border-radius: 12px; font-weight: 820; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 24px 4px 40px; color: var(--muted); font-size: 9px; }
+
+@media (max-width: 900px) {
+  .preset-picker { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .preset-card:last-child { grid-column: span 2; min-height: 120px; }
+  .section-heading { grid-template-columns: 1fr; gap: 12px; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+  .result-grid .result-card:last-child { grid-column: 1/-1; }
+  .fields-grid.three { grid-template-columns: 1fr; }
+  .task-advanced { grid-template-columns: 1fr; }
+  .price-ladder { grid-template-columns: 1fr; }
+  .price-ladder > div { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+  .price-ladder > div:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 640px) {
+  main { width: min(100% - 22px, 1120px); }
+  .site-header { padding-top: 16px; }
+  .site-header .eyebrow { display: none; }
+  .brand-mark { width: 39px; height: 39px; border-radius: 12px; }
+  .site-header h1 { font-size: 15px; }
+  .hero-copy { padding: 26px 2px 20px; }
+  .hero-copy h2 { font-size: clamp(42px, 13vw, 58px); margin-top: 12px; margin-bottom: 12px; }
+  .hero-copy > p { font-size: 14px; line-height: 1.5; }
+  .compact-context { padding: 15px 2px 13px; }
+  .compact-context span { display: none; }
+  .compact-context strong { font-size: 12px; color: var(--muted); }
+  .trust-row { gap: 6px; }
+  .trust-row span { font-size: 9px; padding: 7px 9px; }
+  .progress { gap: 2px; }
+  .progress button { justify-content: center; padding: 7px 3px; gap: 6px; }
+  .progress button strong { display: none; }
+  .progress button span { width: 27px; height: 27px; }
+  .step-panel { border-radius: 19px; padding: 17px 14px; }
+  .section-heading { padding-bottom: 15px; margin-bottom: 16px; }
+  .preset-picker { display: flex; gap: 9px; overflow-x: auto; margin-right: -14px; padding: 1px 14px 10px 1px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .preset-picker::-webkit-scrollbar { display: none; }
+  .preset-card, .preset-card:last-child { flex: 0 0 205px; min-height: 0; padding: 13px; scroll-snap-align: start; }
+  .preset-card strong { margin: 6px 0 4px; }
+  .preset-card small { max-width: none; font-size: 9px; line-height: 1.4; }
+  .preset-action { margin-top: 9px; }
+  .fields-grid { grid-template-columns: 1fr; gap: 17px; }
+  .subsection-head > span { display:none; }
+  .footer-actions { align-items: stretch; }
+  .footer-actions .privacy-inline { display: none; }
+  .footer-actions .primary { margin-left: auto; }
+  .sticky-summary { top: 4px; border-radius: 13px; margin-bottom: 14px; }
+  .scope-summary div { padding: 9px 7px; }
+  .scope-summary span { font-size: 7px; }
+  .scope-summary strong { font-size: 12px; }
+  .task-group-head > span { display: none; }
+  .task-top { grid-template-columns: auto minmax(0,1fr) auto; gap: 9px; align-items: center; }
+  .task-card.selected .task-copy p { display: none; }
+  .task-copy h4 { font-size: 12px; }
+  .stepper { grid-column: auto; width: 96px; grid-template-columns: 29px 38px 29px; margin-top: 0; height: 33px; }
+  .stepper input { width: 38px; }
+  .task-selected-row { gap: 10px; margin-top: 7px; padding-top: 7px; }
+  .selected-list { gap: 8px; }
+  .available-list .task-card { padding: 12px; }
+  .available-list .task-copy p { font-size: 9px; line-height: 1.35; }
+  .result-grid { grid-template-columns: 1fr; }
+  .result-grid .result-card:last-child { grid-column: auto; }
+  .decision-banner { align-items: flex-start; flex-direction: column; }
+  .decision-banner > div strong { font-size: 20px; }
+  .result-hero { border-radius: 19px; }
+  .result-topline { align-items: flex-start; }
+  .mega-number { font-size: clamp(62px, 21vw, 88px); margin-top: 24px; }
+  .price-map-head small { display:none; }
+  .price-rail { margin-left: 16px; margin-right: 16px; }
+  .price-marker span { display:none; }
+  .price-marker strong { font-size: 9px; }
+  .calculation-grid { grid-template-columns: 1fr 1fr; }
+  .feedback-panel { grid-template-columns: 1fr; }
+  .feedback-actions { grid-column: 1; }
+  .beta-card { grid-template-columns: 1fr; }
+  .beta-card .primary, .intent-set { width: 100%; }
+  .decision-actions { flex-direction: column; }
+  .results-actions { flex-direction: column; }
+  footer { flex-direction: column; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+  <main id="app"></main>
+  <noscript>RetainerSafe needs JavaScript enabled to calculate your package.</noscript>
+  <script>const TASKS = [
+  { id: 'strategy', name: 'Monthly strategy / planning', unit: 'month', minutes: 120, description: 'Goals, campaign planning, monthly priorities' },
+  { id: 'calendar', name: 'Content calendar planning', unit: 'month', minutes: 90, description: 'Map topics, formats, dates and CTA mix' },
+  { id: 'static', name: 'Static post design', unit: 'post', minutes: 35, description: 'Single-image graphic or simple branded post' },
+  { id: 'carousel', name: 'Carousel design', unit: 'carousel', minutes: 75, description: 'Approx. 5–7 slides' },
+  { id: 'reel', name: 'Short-form reel edit', unit: 'reel', minutes: 90, description: 'Under ~60 sec; usable footage/assets provided' },
+  { id: 'cover', name: 'Reel cover / thumbnail', unit: 'cover', minutes: 15, description: 'Enable if sold separately' },
+  { id: 'story', name: 'Story frame creation', unit: 'frame', minutes: 12, description: 'Static story frames' },
+  { id: 'caption', name: 'Caption / copywriting', unit: 'caption', minutes: 15, description: 'Hook, body and CTA' },
+  { id: 'keyword', name: 'Hashtag / keyword research', unit: 'month', minutes: 45, description: 'Monthly refresh' },
+  { id: 'scheduling', name: 'Scheduling / publishing', unit: 'post', minutes: 8, description: 'Upload, formatting, checks, links and tags' },
+  { id: 'engagement', name: 'Community engagement', unit: 'hour', minutes: 60, description: 'Commenting, replies and engagement blocks' },
+  { id: 'inbox', name: 'DM / inbox management', unit: 'hour', minutes: 60, description: 'Customer questions and basic inbox triage' },
+  { id: 'meeting', name: 'Client meeting', unit: 'meeting', minutes: 60, description: 'Monthly client call' },
+  { id: 'reporting', name: 'Analytics / reporting', unit: 'report', minutes: 90, description: 'Pull metrics, insights and recommendations' },
+  { id: 'research', name: 'Competitor / trend research', unit: 'month', minutes: 60, description: 'Trend and competitor scan' },
+  { id: 'sourcing', name: 'Content sourcing / stock search', unit: 'asset', minutes: 8, description: 'Stock imagery, B-roll and references' },
+  { id: 'revision', name: 'Revision round', unit: 'round', minutes: 20, description: 'Average revision time across deliverables' },
+  { id: 'onsite', name: 'On-site content capture', unit: 'session', minutes: 180, description: 'Travel not included unless added as direct cost' },
+  { id: 'platform', name: 'Additional platform adaptation', unit: 'platform', minutes: 120, description: 'Platform-specific reformatting and edits' },
+  { id: 'custom', name: 'Custom / other task', unit: 'unit', minutes: 60, description: 'Use for work not already listed' },
+];
+
+export const COMPLEXITY = {
+  Low: 0.8,
+  Standard: 1,
+  High: 1.25,
+  Premium: 1.5,
+};
+
+const selected = {
+  strategy: 1,
+  calendar: 1,
+  static: 8,
+  carousel: 4,
+  reel: 4,
+  story: 12,
+  caption: 16,
+  scheduling: 16,
+  engagement: 4,
+  meeting: 1,
+  reporting: 1,
+  research: 1,
+  revision: 4,
+};
+
+export function makeDefaultScope() {
+  return TASKS.map(task => ({
+    ...task,
+    enabled: Object.hasOwn(selected, task.id),
+    quantity: selected[task.id] ?? (task.id === 'custom' ? 0 : 1),
+    complexity: 'Standard',
+    directCost: 0,
+  }));
+}
+
+import { COMPLEXITY } from './tasks.mjs';
+
+const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+const nonNegative = (value, fallback = 0) => Math.max(0, finite(value, fallback));
+
+function calculateRetainer(input) {
+  const business = input.business ?? {};
+  const scope = input.scope ?? [];
+
+  const targetHourlyPay = nonNegative(business.targetHourlyPay, 40);
+  const monthlyOverhead = nonNegative(business.monthlyOverhead, 250);
+  const overheadClients = Math.max(1, Math.floor(nonNegative(business.overheadClients, business.activeClients || 1)));
+  const paymentFee = Math.min(0.99, nonNegative(business.paymentFee, 0.03));
+  const scopeBuffer = Math.min(2, nonNegative(business.scopeBuffer, 0.10));
+  const targetMargin = Math.min(0.95, nonNegative(business.targetMargin, 0.25));
+  const premiumUplift = Math.min(5, nonNegative(business.premiumUplift, 0.20));
+  const weeklyHours = nonNegative(business.weeklyHours, 35);
+  const adminShare = Math.min(0.95, nonNegative(business.adminShare, 0.25));
+  const safeUtilization = Math.min(1, nonNegative(business.safeUtilization, 0.85));
+  const weeksPerMonth = nonNegative(business.weeksPerMonth, 4.33);
+  const activeClients = Math.floor(nonNegative(business.activeClients, 0));
+  const currentRetainer = business.currentRetainer === '' || business.currentRetainer == null
+    ? null
+    : nonNegative(business.currentRetainer, 0);
+
+  const taskBreakdown = scope.map(task => {
+    const enabled = Boolean(task.enabled);
+    const quantity = nonNegative(task.quantity, 0);
+    const minutes = nonNegative(task.minutes, 0);
+    const multiplier = enabled ? (COMPLEXITY[task.complexity] ?? 1) : 0;
+    const hours = enabled ? quantity * minutes * multiplier / 60 : 0;
+    const directCost = enabled ? quantity * nonNegative(task.directCost, 0) : 0;
+    return { ...task, quantity, minutes, multiplier, hours, monthlyDirectCost: directCost };
+  });
+
+  const deliveryHours = taskBreakdown.reduce((sum, task) => sum + task.hours, 0);
+  const directCosts = taskBreakdown.reduce((sum, task) => sum + task.monthlyDirectCost, 0);
+  const allocatedOverhead = monthlyOverhead / overheadClients;
+  const targetLaborPay = deliveryHours * targetHourlyPay;
+  const baseCost = directCosts + allocatedOverhead + targetLaborPay;
+  const scopeBufferDollars = baseCost * scopeBuffer;
+  const protectedCostBase = baseCost * (1 + scopeBuffer);
+
+  const protectedFloor = 1 - paymentFee <= 0 ? 0 : protectedCostBase / (1 - paymentFee);
+  const healthyDenominator = 1 - paymentFee - targetMargin;
+  const healthyRetainer = healthyDenominator <= 0 ? 0 : protectedCostBase / healthyDenominator;
+  const premiumRetainer = healthyRetainer * (1 + premiumUplift);
+
+  const monthlyTotalWorkHours = weeklyHours * weeksPerMonth;
+  const usableClientHours = monthlyTotalWorkHours * (1 - adminShare);
+  const safeClientDeliveryHours = usableClientHours * safeUtilization;
+  const safeClientCount = deliveryHours === 0 ? 0 : Math.max(0, Math.floor(safeClientDeliveryHours / deliveryHours));
+  const capacityUsed = safeClientDeliveryHours === 0 ? 0 : (deliveryHours * activeClients) / safeClientDeliveryHours;
+
+  let current = null;
+  if (currentRetainer !== null) {
+    const processingFee = currentRetainer * paymentFee;
+    const profitDollars = currentRetainer - processingFee - protectedCostBase;
+    const modeledMargin = currentRetainer === 0 ? 0 : profitDollars / currentRetainer;
+    const effectiveHourly = deliveryHours === 0 ? 0 : (currentRetainer - processingFee - directCosts - allocatedOverhead) / deliveryHours;
+    current = {
+      retainer: currentRetainer,
+      processingFee,
+      profitDollars,
+      modeledMargin,
+      effectiveHourly,
+      gapToFloor: protectedFloor - currentRetainer,
+      gapToHealthy: healthyRetainer - currentRetainer,
+    };
+  }
+
+  let pricingStatus = 'neutral';
+  let pricingLabel = 'Pricing target ready';
+  if (current) {
+    if (current.retainer < protectedFloor) {
+      pricingStatus = 'danger';
+      pricingLabel = 'Severely underpriced';
+    } else if (current.retainer < healthyRetainer) {
+      pricingStatus = 'warning';
+      pricingLabel = 'Covers the basics, misses your profit target';
+    } else {
+      pricingStatus = 'good';
+      pricingLabel = 'Price-safe';
+    }
+  }
+
+  let capacityStatus = 'good';
+  let capacityLabel = 'Capacity available';
+  if (safeClientCount === 0 && deliveryHours > 0) {
+    capacityStatus = 'danger';
+    capacityLabel = 'This scope exceeds solo safe capacity';
+  } else if (activeClients >= safeClientCount && safeClientCount > 0) {
+    capacityStatus = 'warning';
+    capacityLabel = 'At or over modeled safe capacity';
+  }
+
+  let recommendation;
+  if (!current) {
+    recommendation = {
+      tone: safeClientCount === 0 ? 'danger' : 'neutral',
+      headline: safeClientCount === 0 ? 'This is not a solo retainer at this scope.' : 'Your pricing target is ready.',
+      copy: safeClientCount === 0
+        ? 'Reduce scope, increase delivery capacity, or treat this as a team account.'
+        : 'Start with the healthy retainer, then compare a smaller-scope version if the number feels too high for your market.',
+    };
+  } else if (safeClientCount === 0) {
+    recommendation = {
+      tone: 'danger',
+      headline: 'This is not a solo retainer at this workload.',
+      copy: 'Even one identical package exceeds your safe modeled client-delivery hours. Reduce scope, add delivery help, or restructure the offer.',
+    };
+  } else if (current.retainer < protectedFloor) {
+    recommendation = {
+      tone: 'danger',
+      headline: 'This package is subsidizing the client.',
+      copy: 'Raise the price, remove deliverables, reduce support, or lower the workload before selling another client at this scope.',
+    };
+  } else if (current.retainer < healthyRetainer) {
+    recommendation = {
+      tone: 'warning',
+      headline: 'The package covers the basics, but misses your profit target.',
+      copy: 'You are not necessarily losing money, but the price does not preserve the profit margin you selected.',
+    };
+  } else if (activeClients >= safeClientCount) {
+    recommendation = {
+      tone: 'warning',
+      headline: 'The price works. Your calendar doesn’t.',
+      copy: 'Protect the price, but do not add another identical client without reducing scope, changing hours, or adding delivery help.',
+    };
+  } else {
+    recommendation = {
+      tone: 'good',
+      headline: 'This package is both price-safe and capacity-safe.',
+      copy: 'You have room to sell more work at this exact scope before hitting the capacity limit.',
+    };
+  }
+
+  return {
+    taskBreakdown,
+    deliveryHours,
+    directCosts,
+    allocatedOverhead,
+    targetLaborPay,
+    baseCost,
+    scopeBufferDollars,
+    protectedCostBase,
+    protectedFloor,
+    healthyRetainer,
+    premiumRetainer,
+    monthlyTotalWorkHours,
+    usableClientHours,
+    safeClientDeliveryHours,
+    safeClientCount,
+    activeClients,
+    capacityUsed,
+    current,
+    pricingStatus,
+    pricingLabel,
+    capacityStatus,
+    capacityLabel,
+    recommendation,
+  };
+}
+
+
+const DEFAULT_BUSINESS = {
+  currentRetainer: '',
+  targetHourlyPay: 40,
+  monthlyOverhead: 250,
+  overheadClients: 5,
+  paymentFee: 0.03,
+  scopeBuffer: 0.10,
+  targetMargin: 0.25,
+  premiumUplift: 0.20,
+  weeklyHours: 35,
+  adminShare: 0.25,
+  safeUtilization: 0.85,
+  activeClients: 3,
+  weeksPerMonth: 4.33,
+};
+
+const PRESETS = {
+  lite: {
+    label: 'Content Lite',
+    kicker: 'Lean starter',
+    description: 'Static content + captions + publishing + monthly reporting.',
+    business: { targetHourlyPay: 30, currentRetainer: 650, monthlyOverhead: 150, overheadClients: 5, weeklyHours: 35, activeClients: 4 },
+    tasks: [['strategy',1,'Low',0],['calendar',1,'Low',0],['static',8,'Low',0],['caption',8,'Low',0],['scheduling',8,'Low',0],['meeting',1,'Low',0],['reporting',1,'Low',0],['revision',2,'Low',0]],
+  },
+  standard: {
+    label: 'Standard Management',
+    kicker: 'Most common',
+    description: 'Mixed static, carousel, reels, stories, engagement, strategy + reporting.',
+    business: { targetHourlyPay: 40, currentRetainer: 1500, monthlyOverhead: 250, overheadClients: 5, weeklyHours: 35, activeClients: 3 },
+    tasks: [['strategy',1,'Standard',0],['calendar',1,'Standard',0],['static',8,'Standard',0],['carousel',4,'Standard',0],['reel',4,'Standard',0],['story',12,'Standard',0],['caption',16,'Standard',0],['scheduling',16,'Standard',0],['engagement',4,'Standard',0],['meeting',1,'Standard',0],['reporting',1,'Standard',0],['research',1,'Standard',0],['revision',4,'Standard',0]],
+  },
+  reels: {
+    label: 'Reels Heavy',
+    kicker: 'Video-heavy',
+    description: 'Higher short-form volume with sourcing, covers, captions + revisions.',
+    business: { targetHourlyPay: 45, currentRetainer: 2200, monthlyOverhead: 375, overheadClients: 5, weeklyHours: 35, activeClients: 3 },
+    tasks: [['strategy',1,'Standard',0],['calendar',1,'Standard',0],['reel',12,'High',0],['cover',12,'Standard',0],['caption',12,'High',0],['scheduling',12,'Standard',0],['engagement',4,'Standard',0],['meeting',1,'Standard',0],['reporting',1,'Standard',0],['research',1,'High',0],['sourcing',12,'Standard',3],['revision',6,'High',0]],
+  },
+  multiplatform: {
+    label: 'Multi-Platform',
+    kicker: 'High volume',
+    description: 'Cross-platform content, heavier scheduling, inbox + adaptation work.',
+    business: { targetHourlyPay: 50, currentRetainer: 3200, monthlyOverhead: 500, overheadClients: 5, weeklyHours: 35, activeClients: 2 },
+    tasks: [['strategy',1,'High',0],['calendar',1,'High',0],['static',8,'Standard',0],['carousel',4,'High',0],['reel',8,'High',0],['story',20,'Standard',0],['caption',20,'High',0],['scheduling',40,'Standard',0],['engagement',8,'Standard',0],['inbox',4,'Standard',0],['meeting',1,'Standard',0],['reporting',1,'High',0],['research',1,'High',0],['sourcing',15,'Standard',2],['revision',6,'High',0],['platform',2,'High',0]],
+  },
+  custom: {
+    label: 'Blank Package',
+    kicker: 'Start fresh',
+    description: 'Keep the business defaults, then select only what you actually deliver.',
+    business: {},
+    tasks: [],
+  },
+};
+
+const STEPS = ['Business', 'Scope', 'Decision'];
+const complexityMultiplier = { Low: .8, Standard: 1, High: 1.25, Premium: 1.5 };
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const number1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const percent0 = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 0 });
+const STORAGE_KEY = 'retainersafe_state_v03';
+const EVENT_KEY = 'retainersafe_events_v03';
+
+function buildScope(rows = []) {
+  const selected = new Map(rows.map(([id, quantity, complexity, directCost]) => [id, { quantity, complexity, directCost }]));
+  return TASKS.map(task => {
+    const spec = selected.get(task.id);
+    return {
+      ...task,
+      enabled: Boolean(spec),
+      quantity: spec?.quantity ?? 1,
+      complexity: spec?.complexity ?? 'Standard',
+      directCost: spec?.directCost ?? 0,
+    };
+  });
+}
+
+function freshState() {
+  const preset = PRESETS.standard;
+  return {
+    step: 0,
+    selectedPreset: 'standard',
+    business: { ...structuredClone(DEFAULT_BUSINESS) },
+    scope: buildScope(preset.tasks),
+    advancedBusiness: false,
+    advancedTasks: new Set(),
+    showAddServices: false,
+    feedback: null,
+    feedbackComment: '',
+    betaIntent: false,
+    copied: false,
+    restored: false,
+  };
+}
+
+function loadState() {
+  const base = freshState();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (!saved || !Array.isArray(saved.scope) || !saved.business) return base;
+    return {
+      ...base,
+      step: Math.min(2, Math.max(0, Number(saved.step || 0))),
+      selectedPreset: saved.selectedPreset || 'custom',
+      business: { ...base.business, ...saved.business },
+      scope: saved.scope.map(task => ({ ...task })),
+      feedback: saved.feedback || null,
+      feedbackComment: saved.feedbackComment || '',
+      betaIntent: Boolean(saved.betaIntent),
+      restored: true,
+    };
+  } catch {
+    return base;
+  }
+}
+
+const state = loadState();
+const app = document.querySelector('#app');
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      step: state.step,
+      selectedPreset: state.selectedPreset,
+      business: state.business,
+      scope: state.scope,
+      feedback: state.feedback,
+      feedbackComment: state.feedbackComment,
+      betaIntent: state.betaIntent,
+    }));
+  } catch {}
+}
+
+function trackEvent(name, meta = {}) {
+  const event = { name, meta, at: new Date().toISOString() };
+  try {
+    const previous = JSON.parse(localStorage.getItem(EVENT_KEY) || '[]');
+    localStorage.setItem(EVENT_KEY, JSON.stringify([...previous.slice(-79), event]));
+  } catch {}
+}
+
+try {
+  if (localStorage.getItem('retainersafe_visited')) trackEvent('return_visit');
+  else localStorage.setItem('retainersafe_visited', '1');
+} catch {}
+
+function field({ key, label, value, prefix = '', suffix = '', min = 0, max = '', step = 1, helper = '', optional = false, scale = 1 }) {
+  const raw = value === '' || value == null ? '' : Number(value) * scale;
+  return `<label class="field">
+    <span class="field-label">${label}${optional ? '<em> optional</em>' : ''}</span>
+    <span class="input-shell">${prefix ? `<span class="affix">${prefix}</span>` : ''}
+      <input data-business="${key}" data-scale="${scale}" type="number" value="${raw}" min="${min}" ${max !== '' ? `max="${max}"` : ''} step="${step}" />
+      ${suffix ? `<span class="affix end">${suffix}</span>` : ''}</span>
+    ${helper ? `<small>${helper}</small>` : ''}
+  </label>`;
+}
+
+function statusPill(tone, text) {
+  return `<span class="status status-${tone}">${text}</span>`;
+}
+
+function progress() {
+  return `<nav class="progress" aria-label="Calculator progress">${STEPS.map((label, index) => `
+    <button data-go-step="${index}" class="${index === state.step ? 'active' : index < state.step ? 'done' : ''}" type="button" ${index > state.step ? 'disabled' : ''}>
+      <span>${index < state.step ? '✓' : index + 1}</span><strong>${label}</strong>
+    </button>`).join('')}</nav>`;
+}
+
+function header() {
+  const fullHero = state.step === 0;
+  return `<header class="site-header">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">RS</div>
+      <div><p class="eyebrow">Founding beta · Product 01</p><h1>RetainerSafe</h1></div>
+    </div>
+    <button class="ghost small" data-action="reset" type="button">New package</button>
+  </header>
+  ${fullHero ? `<section class="hero-copy">
+    <div class="hero-kicker">${statusPill('neutral', 'Social media pricing decision tool')}<span class="save-note">${state.restored ? 'Your last package was restored on this device.' : 'Your work saves on this device.'}</span></div>
+    <h2>Price the scope.<br><span>Protect the margin.</span></h2>
+    <p>Turn the deliverables you actually promise into workload, a walk-away floor, a healthy retainer, and a safe client-capacity check—before the proposal goes out.</p>
+    <div class="trust-row"><span>Uses your numbers</span><span>Margin math, not markup</span><span>No market-rate guessing</span><span>No AI pricing</span></div>
+  </section>` : `<section class="compact-context"><span>${state.step === 1 ? 'Build the package' : 'Your pricing decision'}</span><strong>Price the scope. Protect the margin.</strong></section>`}`;
+}
+
+function presetCards() {
+  return `<div class="preset-picker" aria-label="Quick-start package presets">${Object.entries(PRESETS).map(([id, preset]) => `
+    <button type="button" data-action="apply-preset" data-preset="${id}" class="preset-card ${state.selectedPreset === id ? 'selected' : ''}">
+      <span class="preset-kicker">${preset.kicker}</span>
+      <strong>${preset.label}</strong>
+      <small>${preset.description}</small>
+      <span class="preset-action">${state.selectedPreset === id ? 'Loaded ✓' : 'Use →'}</span>
+    </button>`).join('')}</div>`;
+}
+
+function stepBusiness() {
+  const b = state.business;
+  return `<section class="panel step-panel">
+    <div class="section-heading"><div><p class="eyebrow">Step 1 of 3</p><h3>Start with a package that looks familiar.</h3></div><p>Presets are editable starting points, not benchmarks. Every number can be replaced with your own workflow and economics.</p></div>
+    ${presetCards()}
+    <div class="subsection-head"><div><p class="eyebrow">Your business baseline</p><h4>What does this package need to support?</h4></div><span>5 inputs · about 1 minute</span></div>
+    <div class="fields-grid">
+      ${field({ key:'currentRetainer', label:'What do you charge for this package now?', value:b.currentRetainer, prefix:'$', step:50, optional:true, helper:'Leave blank if this is a brand-new package.' })}
+      ${field({ key:'targetHourlyPay', label:'Target pay per delivery hour', value:b.targetHourlyPay, prefix:'$', min:10, max:500, step:5, helper:'Compensation for client-delivery time before business profit.' })}
+      ${field({ key:'monthlyOverhead', label:'Monthly tools + business overhead', value:b.monthlyOverhead, prefix:'$', step:25, helper:'Software, subscriptions, insurance, admin tools and similar overhead.' })}
+      ${field({ key:'activeClients', label:'Active clients right now', value:b.activeClients, min:0, max:100, helper:'Used for the capacity warning on your result.' })}
+      ${field({ key:'weeklyHours', label:'Ideal total workweek', value:b.weeklyHours, min:1, max:80, suffix:'hrs', helper:'Before reserving time for sales, admin and your own marketing.' })}
+    </div>
+    <button class="advanced-toggle" data-action="toggle-business-advanced" type="button">${state.advancedBusiness ? 'Hide' : 'Fine-tune'} assumptions <span>→</span></button>
+    ${state.advancedBusiness ? `<div class="advanced-box fields-grid compact">
+      ${field({ key:'adminShare', label:'Admin / non-client time', value:b.adminShare, suffix:'%', min:0, max:80, scale:100, helper:'Sales, bookkeeping, learning, your own content, and admin.' })}
+      ${field({ key:'paymentFee', label:'Payment processing fee', value:b.paymentFee, suffix:'%', min:0, max:15, step:.5, scale:100 })}
+      ${field({ key:'overheadClients', label:'Clients sharing overhead', value:b.overheadClients, min:1, max:100 })}
+      ${field({ key:'safeUtilization', label:'Safe utilization', value:b.safeUtilization, suffix:'%', min:50, max:100, scale:100, helper:'Keeps the calendar from being planned at 100% capacity.' })}
+    </div>` : ''}
+    <div class="footer-actions"><span class="privacy-inline">Saved locally. Nothing is sent anywhere in this beta.</span><button class="primary" data-action="next" type="button">Price this scope <span>→</span></button></div>
+  </section>`;
+}
+
+function taskCard(task) {
+  const advanced = state.advancedTasks.has(task.id);
+  const hours = task.enabled ? task.quantity * task.minutes * (complexityMultiplier[task.complexity] || 1) / 60 : 0;
+  return `<article class="task-card ${task.enabled ? 'selected' : ''}" data-task-card="${task.id}">
+    <div class="task-top">
+      <button class="check ${task.enabled ? 'checked' : ''}" data-action="toggle-task" data-task="${task.id}" aria-label="${task.enabled ? 'Remove' : 'Add'} ${task.name}" type="button">${task.enabled ? '✓' : '+'}</button>
+      <div class="task-copy"><h4>${task.name}</h4><p>${task.description}</p></div>
+      ${task.enabled ? `<div class="stepper"><button type="button" data-action="qty-dec" data-task="${task.id}" aria-label="Decrease ${task.name}">−</button><input aria-label="${task.name} quantity" data-task-quantity="${task.id}" type="number" min="0" max="500" value="${task.quantity}"><button type="button" data-action="qty-inc" data-task="${task.id}" aria-label="Increase ${task.name}">+</button></div>` : ''}
+    </div>
+    ${task.enabled ? `<div class="task-selected-row"><span>${number1.format(hours)} modeled hrs / mo</span><button type="button" class="text-button" data-action="toggle-task-advanced" data-task="${task.id}">${advanced ? 'Done' : 'Edit'}</button></div>` : ''}
+    ${task.enabled && advanced ? `<div class="task-advanced">
+      <label><span>Complexity</span><select data-task-complexity="${task.id}"><option ${task.complexity==='Low'?'selected':''}>Low</option><option ${task.complexity==='Standard'?'selected':''}>Standard</option><option ${task.complexity==='High'?'selected':''}>High</option><option ${task.complexity==='Premium'?'selected':''}>Premium</option></select></label>
+      <label class="field"><span class="field-label">Minutes per ${task.unit}</span><span class="input-shell"><input data-task-minutes="${task.id}" type="number" min="1" max="1440" value="${task.minutes}"></span></label>
+      <label class="field"><span class="field-label">Direct cost per ${task.unit}</span><span class="input-shell"><span class="affix">$</span><input data-task-cost="${task.id}" type="number" min="0" value="${task.directCost}"></span></label>
+    </div>` : ''}
+  </article>`;
+}
+
+function stepScope(result) {
+  const b = state.business;
+  const selected = state.scope.filter(task => task.enabled);
+  const available = state.scope.filter(task => !task.enabled);
+  return `<section class="panel step-panel">
+    <div class="section-heading"><div><p class="eyebrow">Step 2 of 3</p><h3>Make the scope match the promise.</h3></div><p>Change quantities for what you actually deliver. Open Edit only when your real timing differs from the starter assumption.</p></div>
+    <div class="scope-summary sticky-summary"><div><span>Tasks</span><strong>${selected.length}</strong></div><div><span>Delivery</span><strong>${number1.format(result.deliveryHours)} hrs/mo</strong></div><div><span>Healthy quote</span><strong>${money.format(result.healthyRetainer)}</strong></div></div>
+    <div class="task-group-head"><div><p class="eyebrow">Your package</p><h4>${selected.length} selected ${selected.length === 1 ? 'service' : 'services'}</h4></div><span>Tap Edit only when needed.</span></div>
+    <div class="task-list selected-list">${selected.map(taskCard).join('')}</div>
+    <div class="add-services-block">
+      <button class="add-services-toggle" data-action="toggle-add-services" type="button"><span><strong>${state.showAddServices ? 'Hide services' : 'Add more services'}</strong><small>${available.length} not currently included</small></span><b>${state.showAddServices ? '−' : '+'}</b></button>
+      ${state.showAddServices ? `<div class="task-list available-list">${available.map(taskCard).join('')}</div>` : ''}
+    </div>
+    <div class="protection-card">
+      <div class="section-heading mini"><div><p class="eyebrow">Profit + protection</p><h3>Give the package breathing room.</h3></div></div>
+      <div class="fields-grid compact three">
+        ${field({ key:'scopeBuffer', label:'Scope-creep protection', value:b.scopeBuffer, suffix:'%', min:0, max:50, scale:100, helper:'Cushion for unplanned revisions, messages, and small asks.' })}
+        <label class="field"><span class="field-label">Target business profit margin</span><div class="margin-presets">${[[15,'Lean'],[25,'Healthy'],[35,'Growth']].map(([v,l]) => `<button data-action="margin-preset" data-value="${v}" class="${Math.round(b.targetMargin*100)===v?'active':''}" type="button"><strong>${v}%</strong><span>${l}</span></button>`).join('')}</div><small>Calculated as margin on revenue—not markup on cost.</small></label>
+        ${field({ key:'premiumUplift', label:'Premium option uplift', value:b.premiumUplift, suffix:'%', min:0, max:100, scale:100, helper:'Optional higher-touch quote above the healthy target.' })}
+      </div>
+    </div>
+    <div class="footer-actions"><button class="ghost" data-action="back" type="button">← Business</button><button class="primary" data-action="next" type="button">Show my decision <span>→</span></button></div>
+  </section>`;
+}
+
+function markerPosition(value, max) {
+  return Math.max(3, Math.min(97, (value / Math.max(max, 1)) * 100));
+}
+
+function priceMap(result) {
+  const current = result.current?.retainer ?? null;
+  const max = Math.max(result.premiumRetainer, current || 0, result.healthyRetainer) * 1.08;
+  const markers = [
+    { label: 'Floor', value: result.protectedFloor, className: 'floor' },
+    { label: 'Healthy', value: result.healthyRetainer, className: 'healthy' },
+    { label: 'Premium', value: result.premiumRetainer, className: 'premium' },
+  ];
+  if (current !== null) markers.push({ label: 'You now', value: current, className: 'current' });
+  return `<div class="price-map" aria-label="Price position chart">
+    <div class="price-map-head"><span>Your pricing runway</span><small>Position, not a market-rate benchmark</small></div>
+    <div class="price-rail"><div class="rail-fill" style="width:${markerPosition(result.healthyRetainer,max)}%"></div>${markers.map(m => `<div class="price-marker ${m.className}" style="left:${markerPosition(m.value,max)}%"><i></i><span>${m.label}</span><strong>${money.format(m.value)}</strong></div>`).join('')}</div>
+  </div>`;
+}
+
+function resultInsight(result, topTasks) {
+  const top = topTasks[0];
+  if (!top) return '';
+  const share = result.deliveryHours ? top.hours / result.deliveryHours : 0;
+  return `<article class="insight-card"><div class="insight-icon">↗</div><div><span>Biggest workload driver</span><strong>${top.name}</strong><p>${number1.format(top.hours)} hrs/month · ${percent0.format(share)} of modeled delivery time. If the quote feels too high, this is the first scope lever to inspect.</p></div></article>`;
+}
+
+function stepResults(result) {
+  const currentBlock = result.current ? `<article class="result-card tone-${result.pricingStatus}"><div><span>Your current price</span>${statusPill(result.pricingStatus, result.pricingLabel)}</div><strong>${money.format(result.current.retainer)}</strong><p>${result.current.gapToHealthy > 0 ? `You are ${money.format(result.current.gapToHealthy)} below the healthy target.` : `You are ${money.format(Math.abs(result.current.gapToHealthy))} above the healthy target.`}</p><dl><div><dt>Modeled margin</dt><dd>${percent0.format(result.current.modeledMargin)}</dd></div><div><dt>Effective hourly</dt><dd>${money.format(result.current.effectiveHourly)}/hr</dd></div></dl></article>` : `<article class="result-card"><div><span>Current price</span>${statusPill('neutral','Not entered')}</div><strong>New package</strong><p>Use the healthy retainer as your starting internal quote target, then pressure-test scope.</p></article>`;
+  const topTasks = result.taskBreakdown.filter(t => t.enabled && t.hours > 0).sort((a,b) => b.hours-a.hours).slice(0,8);
+  const decisionLine = result.current && result.current.gapToHealthy > 0
+    ? `<strong>${money.format(result.current.gapToHealthy)} gap</strong><span>between your current price and the healthy target</span>`
+    : result.current
+      ? `<strong>${money.format(Math.abs(result.current.gapToHealthy))} cushion</strong><span>above the healthy target at your current price</span>`
+      : `<strong>${money.format(result.healthyRetainer)}</strong><span>healthy starting quote for this scope</span>`;
+  return `<section class="results-wrap">
+    <div class="decision-banner rec-${result.recommendation.tone}"><div><p class="eyebrow">Your decision in one glance</p>${decisionLine}</div>${statusPill(result.recommendation.tone, result.recommendation.headline)}</div>
+    <div class="result-hero panel">
+      <div class="result-topline"><div><p class="eyebrow">Healthy monthly retainer</p><h3>Quote target for the scope you entered</h3></div><button class="ghost small" data-action="copy" type="button">${state.copied ? 'Copied ✓' : 'Copy summary'}</button></div>
+      <div class="mega-number">${money.format(result.healthyRetainer)}</div>
+      <p class="result-explainer">Built from your delivery workload, target pay, overhead allocation, scope protection, payment fees and ${percent0.format(state.business.targetMargin)} target business margin.</p>
+      ${priceMap(result)}
+      <div class="price-ladder"><div><span>Walk-away floor</span><strong>${money.format(result.protectedFloor)}</strong><small>Modeled minimum before your selected business profit margin.</small></div><div class="featured"><span>Healthy quote</span><strong>${money.format(result.healthyRetainer)}</strong><small>Main internal quote target for this exact scope.</small></div><div><span>Premium option</span><strong>${money.format(result.premiumRetainer)}</strong><small>Higher-touch option with your ${percent0.format(state.business.premiumUplift)} uplift.</small></div></div>
+    </div>
+    <div class="result-grid">${currentBlock}<article class="result-card"><div><span>Monthly delivery workload</span>${statusPill(result.deliveryHours > result.safeClientDeliveryHours ? 'danger' : 'neutral', `${number1.format(result.deliveryHours)} hrs`)}</div><strong>${number1.format(result.deliveryHours)} hours</strong><p>Recurring delivery time generated by your quantities, time assumptions and complexity.</p></article><article class="result-card tone-${result.capacityStatus}"><div><span>Safe client capacity</span>${statusPill(result.capacityStatus, result.capacityLabel)}</div><strong>${result.safeClientCount} similar ${result.safeClientCount === 1 ? 'client' : 'clients'}</strong><p>${number1.format(result.safeClientDeliveryHours)} safe client-delivery hours/month. Your current load would use ${percent0.format(result.capacityUsed)} if every client had this scope.</p></article></div>
+    ${resultInsight(result, topTasks)}
+    <div class="recommendation panel rec-${result.recommendation.tone}"><p class="eyebrow">RetainerSafe recommendation</p><h3>${result.recommendation.headline}</h3><p>${result.recommendation.copy}</p><div class="decision-actions"><button class="ghost" data-action="back" type="button">Adjust the scope</button><button class="primary" data-action="copy" type="button">Copy decision summary</button></div></div>
+    <details class="panel details-panel"><summary>Show the math + workload breakdown <span>+</span></summary><div class="calculation-grid"><div><span>Target labor pay</span><strong>${money.format(result.targetLaborPay)}</strong></div><div><span>Direct costs</span><strong>${money.format(result.directCosts)}</strong></div><div><span>Allocated overhead</span><strong>${money.format(result.allocatedOverhead)}</strong></div><div><span>Scope buffer</span><strong>${money.format(result.scopeBufferDollars)}</strong></div><div><span>Protected cost base</span><strong>${money.format(result.protectedCostBase)}</strong></div><div><span>Safe delivery hours</span><strong>${number1.format(result.safeClientDeliveryHours)} hrs</strong></div></div><div class="breakdown"><h4>Largest workload drivers</h4>${topTasks.map(t=>`<div class="breakdown-row"><span>${t.name}</span><span>${number1.format(t.hours)} hrs</span></div>`).join('')}</div><p class="confidence-note">Planning estimate only. Replace starter times with your tracked averages for the most personal result. RetainerSafe does not promise that a market will accept a particular price.</p></details>
+    <section class="beta-card"><div><p class="eyebrow">Founding access test · $19 one-time</p><h3>Would $19 be worth it to price a package before you quote it?</h3><p>Founding access is planned to include this calculator, saved package comparisons and reusable quote summaries. No payment is collected in this beta.</p><ul><li>Save package versions</li><li>Compare scope vs. margin</li><li>Reuse before renewals</li></ul></div><button class="${state.betaIntent ? 'intent-set' : 'primary'}" data-action="beta-intent" type="button">${state.betaIntent ? 'Interest saved ✓' : 'Yes — I’d pay $19'}</button></section>
+    <section class="panel feedback-panel"><div><p class="eyebrow">Help shape the beta</p><h3>Would this change how you quote a real client?</h3><p>Your answer stays on this device in this beta; it is not transmitted.</p></div><div class="feedback-actions">${['Yes','Maybe','No'].map(a=>`<button data-action="feedback" data-value="${a}" class="${state.feedback===a?'selected':''}" type="button">${a}</button>`).join('')}</div><textarea id="feedback-comment" data-action="feedback-comment" placeholder="Optional: what would make this more useful or trustworthy?" maxlength="240">${state.feedbackComment}</textarea>${state.feedback ? '<small class="saved-note">Feedback saved locally ✓</small>' : ''}</section>
+    <div class="footer-actions results-actions"><button class="ghost" data-action="back" type="button">← Edit package</button><button class="ghost" data-action="reset" type="button">Price another package</button></div>
+  </section>`;
+}
+
+function render() {
+  const result = calculateRetainer({ business: state.business, scope: state.scope });
+  app.innerHTML = `${header()}${progress()}${state.step === 0 ? stepBusiness() : state.step === 1 ? stepScope(result) : stepResults(result)}<footer><span>RetainerSafe · Price the scope. Protect the margin.</span><span>Founding beta v0.3 · Mobile-refined prototype</span></footer>`;
+  saveState();
+}
+
+function setBusinessValue(key, raw, scale = 1) {
+  let value = raw === '' ? '' : Number(raw) / scale;
+  if (value !== '') value = Math.max(0, value);
+  state.business[key] = value;
+  if (key === 'activeClients' && !state.advancedBusiness) state.business.overheadClients = Math.max(1, Number(value || 1));
+}
+
+function updateTask(id, patch) {
+  const task = state.scope.find(t => t.id === id);
+  if (task) Object.assign(task, patch);
+  state.selectedPreset = 'custom';
+}
+
+function applyPreset(id) {
+  const preset = PRESETS[id];
+  if (!preset) return;
+  state.selectedPreset = id;
+  state.scope = buildScope(preset.tasks);
+  state.advancedTasks.clear();
+  trackEvent('preset_selected', { preset: id });
+  render();
+}
+
+function next() {
+  if (state.step === 0) trackEvent('calculator_started', { preset: state.selectedPreset });
+  if (state.step === 1) trackEvent('package_scope_completed', { enabledTasks: state.scope.filter(t => t.enabled).length });
+  state.step = Math.min(2, state.step + 1);
+  if (state.step === 2) trackEvent('results_viewed');
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function back() {
+  state.step = Math.max(0, state.step - 1);
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reset() {
+  const fresh = freshState();
+  Object.assign(state, fresh);
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  trackEvent('package_reset');
+  render(); window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+async function copyResult() {
+  const r = calculateRetainer({ business: state.business, scope: state.scope });
+  const topTasks = r.taskBreakdown.filter(t=>t.enabled && t.hours>0).sort((a,b)=>b.hours-a.hours).slice(0,3);
+  const currentLine = r.current ? `Current price: ${money.format(r.current.retainer)} (${r.pricingLabel})\nGap to healthy: ${money.format(r.current.gapToHealthy)}` : 'Current price: not entered';
+  const text = `RetainerSafe — Social Media Retainer Decision\nHealthy quote: ${money.format(r.healthyRetainer)}\nWalk-away floor: ${money.format(r.protectedFloor)}\nPremium option: ${money.format(r.premiumRetainer)}\nMonthly delivery: ${number1.format(r.deliveryHours)} hours\nSafe identical clients: ${r.safeClientCount}\n${currentLine}\nLargest workload drivers: ${topTasks.map(t=>`${t.name} (${number1.format(t.hours)}h)`).join(', ')}\nRecommendation: ${r.recommendation.headline}`;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  state.copied = true; trackEvent('result_copied'); render(); setTimeout(()=>{ state.copied=false; render(); }, 1400);
+}
+
+app.addEventListener('click', (e) => {
+  const button = e.target.closest('button'); if (!button) return;
+  const action = button.dataset.action;
+  if (button.dataset.goStep !== undefined && Number(button.dataset.goStep) <= state.step) { state.step = Number(button.dataset.goStep); render(); return; }
+  if (action === 'next') next();
+  else if (action === 'back') back();
+  else if (action === 'reset') reset();
+  else if (action === 'apply-preset') applyPreset(button.dataset.preset);
+  else if (action === 'toggle-business-advanced') { state.advancedBusiness = !state.advancedBusiness; render(); }
+  else if (action === 'toggle-add-services') { state.showAddServices = !state.showAddServices; render(); }
+  else if (action === 'toggle-task') { const t=state.scope.find(x=>x.id===button.dataset.task); updateTask(button.dataset.task,{enabled:!t.enabled}); render(); }
+  else if (action === 'toggle-task-advanced') { const id=button.dataset.task; state.advancedTasks.has(id)?state.advancedTasks.delete(id):state.advancedTasks.add(id); render(); }
+  else if (action === 'qty-dec' || action === 'qty-inc') { const t=state.scope.find(x=>x.id===button.dataset.task); updateTask(t.id,{quantity:Math.max(0,Number(t.quantity||0)+(action==='qty-inc'?1:-1))}); render(); }
+  else if (action === 'margin-preset') { state.business.targetMargin = Number(button.dataset.value)/100; state.selectedPreset='custom'; render(); }
+  else if (action === 'copy') copyResult();
+  else if (action === 'feedback') { state.feedback=button.dataset.value; trackEvent('feedback_submitted',{answer:state.feedback,comment:state.feedbackComment.slice(0,240)}); render(); }
+  else if (action === 'beta-intent') { state.betaIntent=true; trackEvent('beta_payment_clicked',{price:19}); render(); }
+});
+
+app.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset.business) { setBusinessValue(el.dataset.business, el.value, Number(el.dataset.scale||1)); render(); return; }
+  if (el.dataset.taskQuantity) { updateTask(el.dataset.taskQuantity,{quantity:Math.max(0,Number(el.value||0))}); render(); return; }
+  if (el.dataset.taskComplexity) { updateTask(el.dataset.taskComplexity,{complexity:el.value}); render(); return; }
+  if (el.dataset.taskMinutes) { updateTask(el.dataset.taskMinutes,{minutes:Math.max(1,Number(el.value||1))}); render(); return; }
+  if (el.dataset.taskCost) { updateTask(el.dataset.taskCost,{directCost:Math.max(0,Number(el.value||0))}); render(); }
+});
+
+app.addEventListener('input', (e) => {
+  if (e.target?.dataset?.action === 'feedback-comment') {
+    state.feedbackComment = e.target.value.slice(0,240);
+    saveState();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
